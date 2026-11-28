@@ -25,6 +25,7 @@ int main() {
         cout << "Harus bilangan bulat paling sedikit 1: ";
         cin >> jumlah_mahasiswa;
     }
+    
     // TODO 1: do-while di atas berputar tanpa henti kalau pengguna mengetik huruf (cin gagal, isi jadi 0).
     //         Ganti dengan pola input_aman.cpp: baca sekali, lalu while (cin.fail() || jumlah_mahasiswa < 1)
     //         { cin.clear(); cin.ignore(1000, '\n'); minta lagi; }.
