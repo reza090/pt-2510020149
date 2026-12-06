@@ -59,29 +59,102 @@ int main() {
 // --- STUB FUNGSI (Rinci satu per satu pada Tahap 2 dan Tahap 3) ---
 
 void tampilkanBarang(const string nama[], const int harga[], const int stok[], int jumlah) {
-    cout << "[belum dirinci] tampilkanBarang\n";
+    cout << "\nNo  Barang            Harga  Stok\n";
+    for (int i = 0; i < jumlah; i++) {
+        cout << setw(2) << i + 1 << "  " << left << setw(14) << nama[i]
+             << right << setw(7) << harga[i] << setw(6) << stok[i] << "\n";
+    }
 }
 
 void tambahStok(const string nama[], const int harga[], int stok[], int jumlah) {
-    cout << "[belum dirinci] tambahStok\n";
+    tampilkanBarang(nama, harga, stok, jumlah);
+
+    int nomor = bacaBulat("Nomor Barang (0 selesai)", 0, jumlah);
+    if (nomor != 0) {
+        int i = nomor - 1;                          // nomor menu 1..jumlah, indeks 0..jumlah-1
+        int banyak = bacaBulat("Banyak", 1, 1000);
+        stok[i] += banyak;
+        cout << "Stok " << nama[i] << " ditambahkan.\n";
+    } else {
+        cout << "Tidak ada barang yang ditambah stoknya.\n";
+    }
 }
 
 void jualBarang(const string nama[], const int harga[], int stok[], int terjual[], int jumlah) {
-    cout << "[belum dirinci] jualBarang\n";
-}
+    int jual[MAKS_BARANG] = {};
+    tampilkanBarang(nama, harga, stok, jumlah);
 
+    int nomor = bacaBulat("Nomor Barang (0 selesai)", 0, jumlah);
+    while (nomor != 0) {
+        int i = nomor - 1;                          // nomor menu 1..jumlah, indeks 0..jumlah-1
+        int sisa = stok[i] - jual[i];
+        if (sisa == 0) {
+            cout << "Stok " << nama[i] << " habis.\n";
+        } else {
+            cout << "Sisa " << nama[i] << ": " << sisa << "\n";
+            int banyak = bacaBulat("Banyak", 1, sisa);
+            jual[i] += banyak;
+            terjual[i] += banyak;
+        }
+        nomor = bacaBulat("Nomor Barang (0 selesai)", 0, jumlah);
+    }
+
+    int total = hitungCetakNota(nama, harga, jual, jumlah);
+    if (total > 0) {
+        for (int i = 0; i < jumlah; i++) {
+            stok[i] -= jual[i];
+        }
+    }
+}
+ 
+
+// Pembacaan aman bilangan bulat dalam rentang bawah..atas (pola Pertemuan 7 dan 9).
 int bacaBulat(string label, int bawah, int atas) {
     int n = 0;
     cout << label << ": ";
     cin >> n;
+    while (cin.fail() || n < bawah || n > atas) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Harus bilangan bulat " << bawah << " sampai " << atas << ". " << label << ": ";
+        cin >> n;
+    }
     return n;
 }
 
 int hitungCetakNota(const string nama[], const int harga[], const int beli[], int jumlah) {
-    cout << "[belum dirinci] hitungCetakNota\n";
-    return 0;
+    int total = 0;
+    cout << "\n--- Nota ---\n";
+    for (int i = 0; i < jumlah; i++) {
+        if (beli[i] > 0) {
+            cout << left << setw(14) << nama[i] << right << setw(3) << beli[i]
+                 << " x " << setw(6) << harga[i] << " = " << setw(7) << beli[i] * harga[i] << "\n";
+            total += beli[i] * harga[i];
+        }
+    }
+    if (total == 0) {
+        cout << "Tidak ada pembelian.\n";
+    } else {
+        cout << "Total            : " << total << "\n";
+    }
+    return total;
 }
 
+// Rekap seluruh penjualan sejak kasir dibuka, termasuk menu terlaris.
 void cetakRekap(const string nama[], const int harga[], const int terjual[], int jumlah) {
-    cout << "[belum dirinci] cetakRekap\n";
+    int total = 0;
+    int porsi = 0;
+    cout << "\n--- Rekap Penjualan ---\n";
+    for (int i = 0; i < jumlah; i++) {
+        if (terjual[i] > 0) {
+            cout << left << setw(14) << nama[i] << right << setw(4) << terjual[i]
+                 << " x " << setw(6) << harga[i] << " = " << setw(7) << terjual[i] * harga[i] << "\n";
+            total += terjual[i] * harga[i];
+            porsi += terjual[i];
+        }
+    }
+    cout << "Total pendapatan : " << total << "\n";
+    if (porsi == 0) {
+        cout << "Belum ada penjualan.\n";
+    }
 }
