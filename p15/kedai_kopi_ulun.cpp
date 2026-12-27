@@ -69,6 +69,9 @@ int main() {
             case 4:
                 tambahMenu(daftar, jumlah);
                 break;
+            case 5:
+                cariMenu(daftar, jumlah);
+                break;
             default:
                 if (simpanDaftar(daftar, jumlah, BERKAS)) {
                     cout << "Tersimpan " << jumlah << " catatan ke " << BERKAS
