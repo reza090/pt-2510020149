@@ -1,4 +1,4 @@
-18000 10 15 Kopi Susu Gula Aren
+18000 9 16 Kopi Susu Gula Aren
 15000 15 3 Americano Dingin
 22000 10 2 Matcha Latte
 20000 12 4 Cappuccino Panas
