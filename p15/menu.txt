@@ -3,4 +3,5 @@
 22000 10 2 Matcha Latte
 20000 12 4 Cappuccino Panas
 17000 17 2 Caramel Macchiato
-10000 10 0 Kopi Susu Biasa
+10000 9 1 Kopi Susu Biasa
+5000 10 0 Kopi Hitam Panas

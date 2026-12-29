@@ -62,8 +62,3 @@ main
 - **Tahap 2 (Pertemuan 15):** Merinci logika fitur inti satu per satu (`tampilkanMenu`, `layaniPembeli`, `cetakRekap`, `tambahMenu`). Commit pertama: `"Tugas besar: rancangan dan fitur inti"`.
 - **Tahap 3 (Pertemuan 16 / di rumah):** Melengkapi `muatDaftar`, `simpanDaftar`, dan fitur tambahan `cariMenu`. Melakukan empat pengujian dan melengkapi `catatan.md`.
 
-## 6. Empat Skenario Uji
-1. **Kasus normal:** Tambah menu, tampilkan daftar menu, layani pembelian (cek struk, stok berkurang, terjual bertambah), lalu cek rekap penjualan dan menu terlaris.
-2. **Salah tipe:** Masukkan huruf (`abc`) saat diminta pilihan menu, harga, stok, atau jumlah beli; masukkan teks kosong pada nama menu. Pastikan program menolak dan meminta ulang tanpa berputar terus.
-3. **Kasus batas:** Coba beli melebihi stok yang tersedia (harus ditolak); coba lihat rekap saat belum ada penjualan; coba tambah menu saat larik penuh (`MAKS`).
-4. **Berkas teks:** Jalankan saat `menu.txt` belum ada (harus mulai kosong, bukan error); tambah data lalu pilih `0` untuk menyimpan; buka kembali program dan pastikan data masih tersimpan.

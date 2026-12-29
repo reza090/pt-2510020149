@@ -193,8 +193,8 @@ void tambahMenu(Menu daftar[], int& jumlah) {
 
     Menu m;
     m.nama = bacaTeks("Nama menu");
-    m.harga = bacaBulat("Harga menu", 0, 1000000);
-    m.stok = bacaBulat("Stok awal", 0, 1000);
+    m.harga = bacaBulat("Harga menu", 100, 1000000);
+    m.stok = bacaBulat("Stok awal", 1, 1000);
     m.terjual = 0;
 
     daftar[jumlah] = m;
